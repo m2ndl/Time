@@ -234,6 +234,14 @@
           return;
         }
 
+        if (!Number.isFinite(weeklyHours) || weeklyHours < 1) {
+          const result = document.getElementById("results");
+          result.style.display = "block";
+          result.innerHTML = "<span style='color: #B3261E; font-size: 22px; font-weight: 700;'>أدخل عدد ساعات الدراسة الأسبوعية (ساعة واحدة على الأقل).</span>";
+          document.getElementById("weekly-hours").focus();
+          return;
+        }
+
         // Calculate Total Maximum GLH
         let totalMaxGLH = 0;
         for (let i = startIndex; i < targetIndex; i++) {
